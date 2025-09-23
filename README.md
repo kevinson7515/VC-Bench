@@ -122,7 +122,7 @@ To calculate the **Total Score**, we follow these steps:
 
 ## 📑 Sampled Videos
 
-<img src=".\asset\huggingface.png" style="zoom:15/%;" />**Hugging Face**
+<img src=".\asset\huggingface.png" style="zoom:5%;" />**Hugging Face**
 
 To facilitate future research and to ensure full transparency, we release all the videos we sampled and used for VC-Bench evaluation. You can download them on [Hugging Face]([Kevinson-lzp/VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/Kevinson-lzp/VC-Bench)).
 
