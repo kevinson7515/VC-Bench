@@ -4,7 +4,7 @@
 
 ## 🔥 Updates
 
-- [04/2026] Add VC-Bench's [Supplementary Material](https://github.com/kevinson7515/VC-Bench/Supplementary Material)
+- [04/2026] Add VC-Bench's [Supplementary Material]([Supplementary Material](https://github.com/kevinson7515/VC-Bench/Supplementary Material))
 - [09/2025] Release Evaluation Dataset on [Hugging Face]([Kevinson-lzp/VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/Kevinson-lzp/VC-Bench))
 - [05/2025] Create 🔥[VC-Bench]([kevinson7515/VC-Bench: Video Connecting Bench](https://github.com/kevinson7515/VC-Bench))🔥 repository
 
