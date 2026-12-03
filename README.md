@@ -111,7 +111,7 @@ Use the per-metric means from the JSON and your chosen weights to calculate the 
 
 ## 📑 Sampled Videos
 
-<img src=".\asset\huggingface.png" style="zoom:15%;" />**Hugging Face**
+<img src=".\asset\huggingface.png" style="zoom:5%;" />**Hugging Face**
 
 To facilitate future research and to ensure full transparency, we release all the videos we sampled and used for VC-Bench evaluation. You can download them on [Hugging Face]([Kevinson-lzp/VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/Kevinson-lzp/VC-Bench)).
 
@@ -119,7 +119,7 @@ To facilitate future research and to ensure full transparency, we release all th
 
 ## 🏄 Evaluation Method Suite
 
-Use `--dimensions` to evaluate one or more dimensions.
+- Use `--dimensions` to evaluate one or more dimensions.
 
 ```bash
 python evaluate.py --videos_path /path/to/videos --dimensions flickering_severity
