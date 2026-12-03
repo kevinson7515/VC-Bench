@@ -4,9 +4,8 @@
 
 ## 🔥 Updates
 
-- [04/2026] Add VC-Bench's [Supplementary Material](https://github.com/kevinson7515/VC-Bench/blob/main/Supplementary_Material.pdf)
-- [09/2025] Release Evaluation Dataset on [VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/kevinson7515/VC-Bench)
-- [05/2025] Create 🔥[VC-Bench: Video Connecting Bench](https://github.com/kevinson7515/VC-Bench)🔥 repository
+- [09/2025] Release Evaluation Dataset on [Hugging Face]([Kevinson-lzp/VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/Kevinson-lzp/VC-Bench))
+- [05/2025] Create 🔥[VC-Bench]([kevinson7515/VC-Bench: Video Connecting Bench](https://github.com/kevinson7515/VC-Bench))🔥 repository
 
 
 
@@ -43,55 +42,44 @@ Additionally, we present radar charts separately for the evaluation results of m
 
 ## 🔨 Installation
 
-#### Install with pip
-
-```
-pip install torch torchvision 
-```
-
-
-
-To evaluate some video generation ability aspects, you need to download some pretrained modules:
-
-```
-
-```
-
-
-
-#### Install with git clone
-
-```
+```bash
 git clone https://github.com/kevinson7515/VC-Bench.git
-pip install torch torchvision
+cd VC-Bench
+python -m pip install torch torchvision opencv-python-headless numpy pillow pandas tqdm scikit-image openai-clip pyiqa
 ```
 
+Metrics that use pretrained models download their weights on the first run. Set `--cache_dir` or `VBENCH_CACHE_DIR` to use a different cache from `~/.cache/vc-bench`. When Decord is installed, the evaluator uses it to read MP4 files. OpenCV handles other video containers and serves as the default MP4 decoder.
 
 
 ## 💎 Usage
 
 #### Evaluate Your Own Videos
 
-We support evaluating any video. Simply provide the path to the video file, or the path to the folder that contains your videos. There is no requirement on the videos' names.
+Pass a single video file or a directory. The evaluator searches directories recursively and runs the six metrics that use generated videos alone. For the default run, use videos with at least two decodable frames. Supported extensions are `.mp4`, `.avi`, `.mov`, `.mkv`, `.flv`, `.wmv`, `.webm`, `.m4v`, and `.gif`.
 
-To evaluate videos with customized input prompt, run our script with:
-
-```
-python evaluate.py \
-    --videos_path /path/to/folder_or_video/
+```bash
+python evaluate.py --videos_path /path/to/folder_or_video
 ```
 
-To evaluate using multiple gpus, we can use the following commands:
+Supply reference videos to run all nine metrics. For a directory, place each reference at the same relative path as its generated video. For a single generated video, `--reference_path` can point directly to its reference file. Reference metrics require matching frame sizes and compare frames by index, so paired videos should use the same frame rate. Pixel consistency and optical flow use up to `--endpoint_frames` frames at each end (24 by default). Optical flow needs at least two frames at each end. Connecting distance uses the first and last 24 frames and requires at least 48 reference frames and 49 generated frames.
 
+```bash
+python evaluate.py --videos_path /path/to/generated --reference_path /path/to/references
 ```
-torchrun --nproc_per_node=${GPUS} --standalone evaluate.py ...args...
+
+The default output is `evaluation_results.json`. Use `--output_path` to change it. The JSON contains per-video scores and the arithmetic mean across videos for each metric. Lower values indicate better results for flickering severity, optical flow error, and connecting distance.
+
+The evaluator defaults to CUDA when available and otherwise uses the CPU. Pass `--device cpu` to force CPU evaluation. For multi-GPU evaluation, use a CUDA-enabled PyTorch build and launch one worker per GPU.
+
+```bash
+torchrun --standalone --nproc_per_node=2 evaluate.py --videos_path /path/to/videos --device cuda
 ```
 
 
 
 #### How to Calculate Total Score
 
-To calculate the **Total Score**, we follow these steps:
+Use the per-metric means from the JSON and your chosen weights to calculate the **Total Score**.
 
 1. **Normalization**:
    To standardize evaluations, we converted negative metrics to positive by subtracting from 1
@@ -112,7 +100,7 @@ To calculate the **Total Score**, we follow these steps:
 
 5. **Total Score for VC-Bench**
 
-   The **Total Score** is a weighted average of the `Video Quality Score`, `Start-End Consistency` and `Semantic Score`:
+   The **Total Score** is a weighted average of the `Video Quality Score`, `Start-End Consistency Score` and `Transition Smoothness Score`:
 
    ```
    Total Score = w1 * Video Quality Score + w2 * Start-End Consistency Score + w3 * Transition Smoothness Score
@@ -123,18 +111,18 @@ To calculate the **Total Score**, we follow these steps:
 
 ## 📑 Sampled Videos
 
-🤗**Hugging Face**
+<img src=".\asset\huggingface.png" style="zoom:15%;" />**Hugging Face**
 
-To facilitate future research and to ensure full transparency, we release all the videos we sampled and used for VC-Bench evaluation. You can download them on [VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/kevinson7515/VC-Bench).
+To facilitate future research and to ensure full transparency, we release all the videos we sampled and used for VC-Bench evaluation. You can download them on [Hugging Face]([Kevinson-lzp/VC-Bench · Datasets at Hugging Face](https://huggingface.co/datasets/Kevinson-lzp/VC-Bench)).
 
 
 
 ## 🏄 Evaluation Method Suite
 
-To perform evaluation on one dimension, run this:
+Use `--dimensions` to evaluate one or more dimensions.
 
-```
-python evaluate.py --videos_path $VIDEOS_PATH
+```bash
+python evaluate.py --videos_path /path/to/videos --dimensions flickering_severity
 ```
 
 - The complete list of dimensions:
@@ -142,14 +130,6 @@ python evaluate.py --videos_path $VIDEOS_PATH
   ```
   ['subject_consistency', 'background_consistency', 'flickering_severity', 'aesthetic_score', 'imaging_quality', 'pixel_consistency', 'optical_flow_error', 'connecting_distance', 'local_perceptual_consistency']
   ```
-
-
-Alternatively, you can evaluate multiple models and multiple dimensions using this script:
-
-```
-bash evaluate.sh
-```
-
 
 
 ## ✒️ Citation
